@@ -41,6 +41,8 @@ npm install eslint-plugin-jsx-max-lines --save-dev
 
 ## Usage
 
+### ESLint 8 (eslintrc format)
+
 Add `jsx-max-lines` to the plugins section of your `.eslintrc` configuration file:
 
 ```json
@@ -59,6 +61,44 @@ Then configure the rule under the rules section:
 }
 ```
 
+### ESLint 9 (flat config format)
+
+In your `eslint.config.js` file, import and configure the plugin:
+
+```javascript
+import jsxMaxLines from "eslint-plugin-jsx-max-lines";
+
+export default [
+  // ... your other configs
+  {
+    plugins: {
+      "jsx-max-lines": jsxMaxLines,
+    },
+    rules: {
+      "jsx-max-lines/jsx-max-lines": "error",
+    },
+  },
+];
+```
+
+Or if you're using CommonJS:
+
+```javascript
+const jsxMaxLines = require("eslint-plugin-jsx-max-lines");
+
+module.exports = [
+  // ... your other configs
+  {
+    plugins: {
+      "jsx-max-lines": jsxMaxLines,
+    },
+    rules: {
+      "jsx-max-lines/jsx-max-lines": "error",
+    },
+  },
+];
+```
+
 ## Configuration
 
 The rule accepts an optional configuration object with the following properties:
@@ -67,12 +107,31 @@ The rule accepts an optional configuration object with the following properties:
 
 ### Examples
 
+#### ESLint 8 (eslintrc format)
+
 ```json
 {
   "rules": {
     "jsx-max-lines/jsx-max-lines": ["error", { "max": 30 }]
   }
 }
+```
+
+#### ESLint 9 (flat config format)
+
+```javascript
+import jsxMaxLines from "eslint-plugin-jsx-max-lines";
+
+export default [
+  {
+    plugins: {
+      "jsx-max-lines": jsxMaxLines,
+    },
+    rules: {
+      "jsx-max-lines/jsx-max-lines": ["error", { max: 30 }],
+    },
+  },
+];
 ```
 
 ## Development
@@ -108,6 +167,8 @@ To test this plugin in another repository before publishing:
 
 3. Add the plugin to your ESLint configuration:
 
+   **For ESLint 8 (eslintrc format):**
+
    ```json
    {
      "plugins": ["jsx-max-lines"],
@@ -115,6 +176,23 @@ To test this plugin in another repository before publishing:
        "jsx-max-lines/jsx-max-lines": "error"
      }
    }
+   ```
+
+   **For ESLint 9 (flat config format):**
+
+   ```javascript
+   import jsxMaxLines from "eslint-plugin-jsx-max-lines";
+
+   export default [
+     {
+       plugins: {
+         "jsx-max-lines": jsxMaxLines,
+       },
+       rules: {
+         "jsx-max-lines/jsx-max-lines": "error",
+       },
+     },
+   ];
    ```
 
    **Note:** The rule name format is `plugin-name/rule-name`. Since your plugin is named `eslint-plugin-jsx-max-lines`, the rule is accessed as `jsx-max-lines/jsx-max-lines`.
