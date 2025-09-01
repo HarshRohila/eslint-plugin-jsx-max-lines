@@ -133,6 +133,84 @@ The plugin includes comprehensive tests using ESLint's RuleTester utility. To ru
 npm test
 ```
 
+## Publishing to npm
+
+To publish this package to npm, follow these steps:
+
+### Prerequisites
+
+1. **npm account**: Make sure you have an npm account and are logged in:
+
+   ```bash
+   npm login
+   ```
+
+2. **Package name availability**: Ensure the package name `eslint-plugin-jsx-max-lines` is available on npm. You can check this by visiting `https://www.npmjs.com/package/eslint-plugin-jsx-max-lines`
+
+### Pre-publishing Checklist
+
+1. **Update version**: Update the version in `package.json`:
+
+   ```bash
+   npm version patch  # for bug fixes
+   npm version minor  # for new features
+   npm version major  # for breaking changes
+   ```
+
+2. **Run tests**: Ensure all tests pass:
+
+   ```bash
+   npm test
+   ```
+
+3. **Check package contents**: Verify what will be published:
+   ```bash
+   npm pack --dry-run
+   ```
+
+### Publishing
+
+1. **Publish to npm**:
+
+   ```bash
+   npm publish
+   ```
+
+2. **For scoped packages** (if using an organization scope):
+   ```bash
+   npm publish --access public
+   ```
+
+### Post-publishing
+
+1. **Verify publication**: Check that your package appears on npm:
+
+   ```bash
+   npm view eslint-plugin-jsx-max-lines
+   ```
+
+2. **Create a release tag** (optional but recommended):
+   ```bash
+   git tag v1.0.0
+   git push origin --tags
+   ```
+
+### Updating the Package
+
+To update the package after making changes:
+
+1. Make your changes and commit them
+2. Update the version: `npm version patch|minor|major`
+3. Run tests: `npm test`
+4. Publish: `npm publish`
+5. Push tags: `git push origin --tags`
+
+### Troubleshooting
+
+- **Package name already taken**: If the package name is already taken, you'll need to choose a different name or use a scope (e.g., `@yourusername/eslint-plugin-jsx-max-lines`)
+- **Authentication issues**: Make sure you're logged in with `npm login`
+- **Permission errors**: Ensure you have the necessary permissions to publish under the package name
+
 ## License
 
 MIT
