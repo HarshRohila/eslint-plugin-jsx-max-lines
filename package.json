@@ -15,12 +15,12 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/harshrohila/eslint-plugin-jsx-max-lines.git"
+		"url": "git+https://github.com/HarshRohila/eslint-plugin-jsx-max-lines.git"
 	},
 	"bugs": {
-		"url": "https://github.com/harshrohila/eslint-plugin-jsx-max-lines/issues"
+		"url": "https://github.com/HarshRohila/eslint-plugin-jsx-max-lines/issues"
 	},
-	"homepage": "https://github.com/harshrohila/eslint-plugin-jsx-max-lines#readme",
+	"homepage": "https://github.com/HarshRohila/eslint-plugin-jsx-max-lines#readme",
 	"engines": {
 		"node": ">=12.0.0"
 	},
