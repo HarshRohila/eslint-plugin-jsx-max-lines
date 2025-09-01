@@ -2,11 +2,93 @@
 
 An ESLint plugin that enforces a maximum line limit for JSX blocks to improve code readability and maintainability.
 
+## What it does
+
+This plugin checks JSX elements and fragments returned from functions and reports an error if they exceed the specified line limit. It helps maintain readable and maintainable JSX code by encouraging developers to break down large JSX blocks into smaller, more manageable components.
+
+### Example
+
+```jsx
+// ❌ This will trigger an error if it exceeds the max line limit
+function MyComponent() {
+  return (
+    <div>
+      <h1>Title</h1>
+      <p>Very long content...</p>
+      {/* ... many more lines ... */}
+    </div>
+  );
+}
+
+// ✅ This is better - break it into smaller components
+function MyComponent() {
+  return (
+    <div>
+      <Header />
+      <Content />
+    </div>
+  );
+}
+```
+
+## Installation
+
+```bash
+npm install eslint-plugin-jsx-max-lines --save-dev
+```
+
+**Note:** This plugin is compatible with ESLint v8.0.0+ and v9.0.0+.
+
+## Usage
+
+Add `jsx-max-lines` to the plugins section of your `.eslintrc` configuration file:
+
+```json
+{
+  "plugins": ["jsx-max-lines"]
+}
+```
+
+Then configure the rule under the rules section:
+
+```json
+{
+  "rules": {
+    "jsx-max-lines/jsx-max-lines": "error"
+  }
+}
+```
+
+## Configuration
+
+The rule accepts an optional configuration object with the following properties:
+
+- `max` (number): Maximum number of lines allowed for JSX blocks (default: 40)
+
+### Examples
+
+```json
+{
+  "rules": {
+    "jsx-max-lines/jsx-max-lines": ["error", { "max": 30 }]
+  }
+}
+```
+
 ## Development
 
 This plugin was developed using:
 
 - Node.js v20.12.0
+- ESLint v8.0.0+ and v9.0.0+ (both versions are supported)
+
+### Testing
+
+The plugin includes comprehensive tests using ESLint's RuleTester utility. To run the tests:
+
+```bash
+npm test
+```
 
 ### Testing with npm link
 
@@ -54,90 +136,11 @@ To test this plugin in another repository before publishing:
    npm unlink
    ```
 
-## Installation
-
-```bash
-npm install eslint-plugin-jsx-max-lines --save-dev
-```
-
-## Usage
-
-Add `jsx-max-lines` to the plugins section of your `.eslintrc` configuration file:
-
-```json
-{
-  "plugins": ["jsx-max-lines"]
-}
-```
-
-Then configure the rule under the rules section:
-
-```json
-{
-  "rules": {
-    "jsx-max-lines/jsx-max-lines": "error"
-  }
-}
-```
-
-## Configuration
-
-The rule accepts an optional configuration object with the following properties:
-
-- `max` (number): Maximum number of lines allowed for JSX blocks (default: 40)
-
-### Examples
-
-```json
-{
-  "rules": {
-    "jsx-max-lines/jsx-max-lines": ["error", { "max": 30 }]
-  }
-}
-```
-
-## What it does
-
-This plugin checks JSX elements and fragments returned from functions and reports an error if they exceed the specified line limit. It helps maintain readable and maintainable JSX code by encouraging developers to break down large JSX blocks into smaller, more manageable components.
-
-### Example
-
-```jsx
-// ❌ This will trigger an error if it exceeds the max line limit
-function MyComponent() {
-  return (
-    <div>
-      <h1>Title</h1>
-      <p>Very long content...</p>
-      {/* ... many more lines ... */}
-    </div>
-  );
-}
-
-// ✅ This is better - break it into smaller components
-function MyComponent() {
-  return (
-    <div>
-      <Header />
-      <Content />
-    </div>
-  );
-}
-```
-
-## Testing
-
-The plugin includes comprehensive tests using ESLint's RuleTester utility. To run the tests:
-
-```bash
-npm test
-```
-
-## Publishing to npm
+### Publishing to npm
 
 To publish this package to npm, follow these steps:
 
-### Prerequisites
+#### Prerequisites
 
 1. **npm account**: Make sure you have an npm account and are logged in:
 
@@ -147,7 +150,7 @@ To publish this package to npm, follow these steps:
 
 2. **Package name availability**: Ensure the package name `eslint-plugin-jsx-max-lines` is available on npm. You can check this by visiting `https://www.npmjs.com/package/eslint-plugin-jsx-max-lines`
 
-### Pre-publishing Checklist
+#### Pre-publishing Checklist
 
 1. **Update version**: Update the version in `package.json`:
 
@@ -168,7 +171,7 @@ To publish this package to npm, follow these steps:
    npm pack --dry-run
    ```
 
-### Publishing
+#### Publishing
 
 1. **Publish to npm**:
 
@@ -181,7 +184,7 @@ To publish this package to npm, follow these steps:
    npm publish --access public
    ```
 
-### Post-publishing
+#### Post-publishing
 
 1. **Verify publication**: Check that your package appears on npm:
 
@@ -195,7 +198,7 @@ To publish this package to npm, follow these steps:
    git push origin --tags
    ```
 
-### Updating the Package
+#### Updating the Package
 
 To update the package after making changes:
 
@@ -205,7 +208,7 @@ To update the package after making changes:
 4. Publish: `npm publish`
 5. Push tags: `git push origin --tags`
 
-### Troubleshooting
+#### Troubleshooting
 
 - **Package name already taken**: If the package name is already taken, you'll need to choose a different name or use a scope (e.g., `@yourusername/eslint-plugin-jsx-max-lines`)
 - **Authentication issues**: Make sure you're logged in with `npm login`

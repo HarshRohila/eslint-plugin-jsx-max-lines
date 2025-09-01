@@ -3,15 +3,34 @@
 const { RuleTester } = require("eslint");
 const rule = require("../index.js").rules["jsx-max-lines"];
 
-const ruleTester = new RuleTester({
-  parserOptions: {
-    ecmaVersion: 2020,
-    sourceType: "module",
-    ecmaFeatures: {
-      jsx: true,
-    },
-  },
-});
+// ESLint 9+ uses flat config format with languageOptions
+// ESLint 8 uses the old format with parserOptions
+const eslintVersion = require("eslint/package.json").version;
+const isEslint9 = parseInt(eslintVersion.split(".")[0]) >= 9;
+
+const ruleTester = new RuleTester(
+  isEslint9
+    ? {
+        languageOptions: {
+          ecmaVersion: 2020,
+          sourceType: "module",
+          parserOptions: {
+            ecmaFeatures: {
+              jsx: true,
+            },
+          },
+        },
+      }
+    : {
+        parserOptions: {
+          ecmaVersion: 2020,
+          sourceType: "module",
+          ecmaFeatures: {
+            jsx: true,
+          },
+        },
+      }
+);
 
 ruleTester.run("jsx-max-lines", rule, {
   valid: [
