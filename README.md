@@ -8,6 +8,52 @@ This plugin was developed using:
 
 - Node.js v20.12.0
 
+### Testing with npm link
+
+To test this plugin in another repository before publishing:
+
+1. In this plugin directory, create the link:
+
+   ```bash
+   npm link
+   ```
+
+2. In your target repository, link to the plugin:
+
+   ```bash
+   npm link eslint-plugin-jsx-max-lines
+   ```
+
+3. Add the plugin to your ESLint configuration:
+
+   ```json
+   {
+     "plugins": ["jsx-max-lines"],
+     "rules": {
+       "jsx-max-lines/jsx-max-lines": "error"
+     }
+   }
+   ```
+
+   **Note:** The rule name format is `plugin-name/rule-name`. Since your plugin is named `eslint-plugin-jsx-max-lines`, the rule is accessed as `jsx-max-lines/jsx-max-lines`.
+
+4. Test your code with ESLint:
+
+   ```bash
+   npx eslint your-file.jsx
+   ```
+
+5. When done testing, unlink from the target repository:
+
+   ```bash
+   npm unlink eslint-plugin-jsx-max-lines
+   ```
+
+6. Remove the link from this plugin directory:
+   ```bash
+   npm unlink
+   ```
+
 ## Installation
 
 ```bash

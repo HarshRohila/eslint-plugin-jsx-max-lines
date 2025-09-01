@@ -1,7 +1,7 @@
 "use strict";
 
 const { RuleTester } = require("eslint");
-const rule = require("../index.js")["jsx-max-lines"];
+const rule = require("../index.js").rules["jsx-max-lines"];
 
 const ruleTester = new RuleTester({
   parserOptions: {
