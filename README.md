@@ -2,6 +2,12 @@
 
 An ESLint plugin that enforces a maximum line limit for JSX blocks to improve code readability and maintainability.
 
+## Development
+
+This plugin was developed using:
+
+- Node.js v20.12.0
+
 ## Installation
 
 ```bash
@@ -71,6 +77,14 @@ function MyComponent() {
     </div>
   );
 }
+```
+
+## Testing
+
+The plugin includes comprehensive tests using ESLint's RuleTester utility. To run the tests:
+
+```bash
+npm test
 ```
 
 ## License
